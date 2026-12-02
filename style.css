@@ -89,7 +89,7 @@ section{padding:112px 0}
 .contact p{color:#cfc4b8}
 .contact dl{display:grid;gap:26px}
 .contact dt{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--cu)}
-.contact dd{font-family:var(--serif);font-size:1.6rem;margin-top:4px;word-break:break-word}
+.contact dd{font-family:var(--serif);font-size:1.12rem;line-height:1.5;margin-top:4px;word-break:break-word}.contact dd span{font-size:.88rem!important}
 footer{background:#1d1816;color:#a89b8f;padding:44px 0;font-size:.8rem}
 footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer p{max-width:620px;line-height:1.6}
