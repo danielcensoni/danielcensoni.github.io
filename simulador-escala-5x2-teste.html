@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W6ZTT4NZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
-<title>Simulador de Escalas 5x2 (EC 141/2026) | Daniel Censoni</title><meta name="description" content="Ferramenta de apoio para simular escalas 5x2 e apontar riscos jurídicos.">
+<title>Simulador de Escalas 5x2 (EC 141/2026) | Daniel Censoni</title><meta name="description" content="Ferramenta de apoio em modo de testes para simular escalas 5x2 e apontar riscos jurídicos.">
 <meta name="theme-color" content="#2a2320"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
 <style>
 .sim{padding:34px 0 70px}.sim .wrap{max-width:1180px}
@@ -47,6 +47,16 @@
 .alert b{font-weight:500}.alert ul{margin:6px 0 4px 18px;padding:0}.alert .rg{font-size:.82rem;color:var(--taupe);margin-top:4px}
 .tot{border-collapse:collapse;font-size:.86rem;width:100%}.tot th,.tot td{border:1px solid var(--line);padding:6px 8px;text-align:center}.tot th{background:var(--sand);font-weight:500;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase}.tot td:first-child,.tot th:first-child{text-align:left}
 .sim .btn.ghost{color:var(--esp);border-color:var(--esp);background:transparent}.sim .btn.ghost:hover{background:var(--esp);color:#f8f5f0}
+.modo{background:#2a2320;color:#f8f5f0;padding:12px 18px;margin:0 0 14px;font-size:.95rem;line-height:1.5;border-left:4px solid #c9a273}.modo b{font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;color:#e6c79a}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.04em;padding:2px 8px;border:1px solid var(--cu);color:var(--cu2);background:#fbf6ee;margin-left:6px;text-transform:none;vertical-align:1px;white-space:nowrap}
+.tag.d{border-color:#7a4f9a;color:#6a3f8a;background:#f5eefa}
+.opt{border:1px dashed var(--line);background:#fcfaf6;padding:12px 14px;margin-top:14px}.opt.off{opacity:.55}
+.opt .chk{margin:4px 0}.opt .sub{margin:6px 0 0 24px}
+.ressalva{background:#fbf6e6;border-left:3px solid #b58a1f;padding:10px 14px;font-size:.9rem;line-height:1.5;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.chip{font-size:.78rem;border:1px solid var(--line);background:var(--sand);padding:3px 9px}
+.dep{border:1px solid var(--line);background:#fff;padding:10px 14px;margin:0 0 8px;font-size:.92rem;line-height:1.5}.dep label{text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink);display:flex;gap:8px;align-items:flex-start;margin:0}.dep label input{margin-top:4px}.dep p{margin:4px 0 0 24px;font-size:.86rem;color:var(--taupe)}
+.nocalc{font-size:.88rem;line-height:1.55;color:var(--ink)}.nocalc li{margin:3px 0}
+.fixhint select{min-width:96px}
 .printonly{display:none}
 @media print{
  @page{size:A4 landscape;margin:10mm}
@@ -58,39 +68,52 @@
 }
 </style></head><body>
 <header class="top" data-solid="1"><div class="wrap nav"><a class="brand" href="index.html">Daniel Censoni<small>Advogado &amp; Consultor Jurídico</small><small class="sub">Cortez &amp; Medeiros Advogados</small></a></div></header>
-<div class="page-hero"><div class="wrap"><span class="eyebrow">Ferramenta de apoio &middot; versão de teste</span><h1>Simulador de Escalas 5x2 (EC 141/2026)</h1></div></div>
+<div class="page-hero"><div class="wrap"><span class="eyebrow">Ferramenta de apoio &middot; modo de testes</span><h1>Simulador de Escalas 5x2 (EC 141/2026)</h1></div></div>
 <main class="sim"><div class="wrap">
-<div class="warn"><b>Ferramenta de apoio. Não substitui análise jurídica.</b> Normas sujeitas a alteração (ADIs 8.041 e 8.042 em julgamento no STF).<br>Base normativa considerada: <b>03/12/2026</b>. Os dados informados são processados apenas no seu navegador e não são enviados nem guardados em servidor.</div>
+<div class="modo"><b>Modo de testes</b><br>Esta calculadora e criadora de escalas está em fase de testes e considera os regulamentos vigentes até <b>03/12/2026</b>: EC 141/2026, Portaria MTE 2.041/2026 e a cautelar do STF nas ADIs 8.041 e 8.042. Portarias setoriais anunciadas ainda não publicadas não foram consideradas.</div>
+<div class="warn"><b>Ferramenta de apoio. Não substitui análise jurídica.</b> Normas sujeitas a alteração (ADIs 8.041, 8.042, 8.051 e 8.052 em julgamento no STF).<br>Os dados informados são processados apenas no seu navegador e não são enviados nem guardados em servidor.<br>Marcações: <span class="tag">⚪ Depende de ACT/CCT</span> <span class="tag d">🟣 Em disputa (STF)</span> — as opções com essas marcações só podem ser usadas se a convenção ou o acordo coletivo da categoria tiver cláusula expressa. Confira o instrumento antes de adotar a escala.</div>
 <div id="entradas">
-<div class="panel"><h3>1. Empresa e atividade</h3><div class="fgrid">
+<div class="panel"><h3>1. Empresa e período</h3><div class="fgrid">
 <div><label for="empresa">Nome da empresa</label><input type="text" id="empresa" placeholder="Razão social ou nome fantasia"></div>
 <div><label for="mes">Mês</label><select id="mes"></select></div>
 <div><label for="ano">Ano</label><input type="number" id="ano" min="2026" max="2040" value="2026"></div>
-<div><label for="atividade">Tipo de atividade</label><select id="atividade"><option value="comercio">Comércio em geral</option><option value="servicos">Serviços</option><option value="eventos">Eventos e montagem de estruturas</option><option value="industria">Indústria</option><option value="outra">Outra</option></select></div>
-<div><label for="auth">Autorização para trabalho aos domingos e feriados (exigência técnica ou autorização permanente)</label><select id="auth"><option value="sim">Sim</option><option value="nao">Não</option><option value="nsei">Não sei</option></select></div>
-<div><label for="act">ACT/CCT com regime compensatório de repousos</label><select id="act"><option value="nao">Não</option><option value="sim">Sim</option></select></div>
-<div><label for="fase">Fase da jornada</label><select id="fase"><option value="42">42h semanais (a partir de 16/12/2026)</option><option value="40">40h semanais (fase seguinte)</option></select></div>
+<div id="transWrap" style="display:none"><label for="trans">Virada de jornada neste mês</label><select id="trans"><option value="dia16">Aplicar a nova regra a partir do dia 16 (por semana)</option><option value="mes">Aplicar a nova regra ao mês inteiro (conservador)</option></select></div>
 </div>
-<div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 28px">
-<label class="chk"><input type="checkbox" id="domCad" checked> Aplicar 1 domingo de folga a cada 4 semanas (demais atividades; preferencial)</label>
-<label class="chk"><input type="checkbox" id="preencher" checked> Completar a jornada semanal (até 5 dias por empregado)</label>
-<label class="chk" id="excWrap"><input type="checkbox" id="allowExc"> Permitir semanas com 1 folga (só com ACT/CCT)</label></div>
-<p class="hint">A opção de semanas com 1 folga fica bloqueada sem ACT/CCT. Com ela, nenhum período passa de 6 dias seguidos e o mês precisa ter no mínimo 2 × dias do mês ÷ 7 folgas (arredondado para cima: 8 em fevereiro de 28 dias; 9 nos meses de 29 a 31 dias).</p></div>
+<div class="chips" id="regChips"></div>
+<p class="hint">A jornada semanal e o número de repousos são definidos pela data: até 15/12/2026, 44h e 1 repouso; de 16/12/2026 a 15/12/2027, 42h e 2 repousos; depois, 40h e 2 repousos (EC 141/2026; Portaria MTE 2.041/2026, art. 4º).</p></div>
 <div class="panel"><h3>2. Operação</h3>
 <label>Dias da semana com operação</label><div class="days" id="opdays"></div>
-<div class="fgrid" style="margin-top:14px"><div><label for="eventos">Datas específicas de eventos no mês (opcional)</label><input type="text" id="eventos" placeholder="ex.: 12, 19-20"></div></div>
+<div class="ressalva" id="ressDom" style="display:none"><b>Domingos e feriados:</b> a empresa só pode funcionar nesses dias se a atividade tiver exigência técnica ou autorização (Lei 605/1949, arts. 7º e 8º; Portaria MTP 671/2021; Portaria MTE 2.041/2026, art. 5º). No comércio, o trabalho em feriados depende ainda de autorização em convenção coletiva e de lei municipal (Lei 10.101/2000, art. 6º-A). Os sábados, em regra, não exigem autorização especial.</div>
+<div class="fgrid" style="margin-top:14px">
+<div><label for="auth">Autorização para trabalho aos domingos e feriados</label><select id="auth"><option value="sim">Sim, possuo (exigência técnica ou autorização)</option><option value="nao">Não possuo</option><option value="nsei">Não sei</option></select></div>
+<div><label for="eventos">Datas específicas de eventos no mês (opcional)</label><input type="text" id="eventos" placeholder="ex.: 12, 19-20"></div></div>
 <p class="hint">Datas de eventos contam como dia de operação, mesmo que o dia da semana não esteja marcado.</p>
 <h3 style="margin-top:18px">Feriados do mês</h3>
 <div class="tscroll"><table class="tbl" id="tbHol"><thead><tr><th style="width:90px">Dia</th><th>Descrição</th><th style="width:130px">Há operação?</th><th style="width:60px"></th></tr></thead><tbody></tbody></table></div>
 <div class="row-actions"><button type="button" class="xs" id="addHol">+ Feriado</button></div>
 <p class="hint">Já vêm os feriados nacionais do mês. Inclua feriados estaduais e municipais e marque se a empresa funciona no dia.</p></div>
-<div class="panel"><h3>3. Empregados</h3>
-<div class="tscroll"><table class="tbl" id="tbEmp"><thead><tr><th>Nome</th><th>Função</th><th style="width:120px">Sexo</th><th style="width:110px">Jornada diária (h)</th><th>Indisponibilidade (dias)</th><th style="width:110px" title="Domingos seguidos trabalhados antes do dia 1">Dom. seguidos antes</th><th style="width:60px"></th></tr></thead><tbody></tbody></table></div>
+<div class="panel"><h3>3. Convenção ou acordo coletivo (ACT/CCT)</h3>
+<div class="fgrid"><div><label for="act">Existe ACT/CCT aplicável a esta equipe?</label><select id="act"><option value="nao">Não</option><option value="sim">Sim</option></select></div></div>
+<p class="hint">Sem ACT/CCT, as opções abaixo ficam bloqueadas e a escala segue só a regra geral.</p>
+<div class="opt off" id="optComp"><label class="chk"><input type="checkbox" id="actComp"> Regime compensatório de repousos (permite semana com 1 folga) <span class="tag">⚪ Depende de ACT/CCT</span></label>
+<div class="sub"><label for="excModo">Modo de aplicação</label><select id="excModo"><option value="cons">Conservador: mínimo de ⌈2 × dias ÷ 7⌉ repousos no mês e até 6 dias seguidos</option><option value="cautelar">Cautelar do STF: repousos podem ser diferidos, nunca suprimidos 🟣</option></select></div></div>
+<div class="opt off" id="optAmpl"><label class="chk"><input type="checkbox" id="actAmpl"> Ampliação da jornada diária (ex.: 8h24 em 5 dias) <span class="tag">⚪ Depende de ACT/CCT</span></label></div>
+<p class="hint">Sem ACT/CCT, 8h24 diárias na fase de 42h só aparecem como 🟣 em disputa (cautelar do STF, item I, até 15/12/2027).</p></div>
+<div class="panel"><h3>4. Regras de domingo e atividade insalubre</h3>
+<div class="fgrid"><div><label for="domK">Domingo de folga dos homens</label><select id="domK"><option value="3">1 a cada 3 semanas (comércio — Lei 10.101/2000)</option><option value="4" selected>1 a cada 4 semanas (demais — Portaria 2.041, art. 5º, § 5º)</option></select></div></div>
+<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 28px">
+<label class="chk" id="domCadWrap"><input type="checkbox" id="domCad" checked> Aplicar a regra de domingo de folga também aos homens (preferencial quando 1 a cada 4 semanas)</label>
+<label class="chk"><input type="checkbox" id="insalubre"> Atividade insalubre</label>
+<label class="chk"><input type="checkbox" id="insalAut"> Há 12x36, ACT/CCT expressa ou autorização da SRTE para jornada acima de 8h</label>
+<label class="chk"><input type="checkbox" id="preencher" checked> Completar a jornada semanal (até 5 dias por empregado)</label></div>
+<p class="hint">Mulheres: 1 domingo de folga a cada 2 semanas (CLT, art. 386). Em caso de dúvida sobre a regra aplicável ao seu setor, consulte o escritório.</p></div>
+<div class="panel"><h3>5. Empregados</h3>
+<div class="tscroll"><table class="tbl" id="tbEmp"><thead><tr><th>Nome</th><th>Função</th><th style="width:110px">Sexo</th><th style="width:100px">Jornada diária (h)</th><th style="width:110px" title="Dia da semana em que a folga é sempre a mesma">Folga fixa</th><th>Indisponibilidade (dias)</th><th style="width:100px" title="Domingos seguidos trabalhados antes do dia 1">Dom. seguidos antes</th><th style="width:60px"></th></tr></thead><tbody></tbody></table></div>
 <div class="row-actions"><button type="button" class="xs" id="addEmp">+ Empregado</button><button type="button" class="xs" id="loadEx">Carregar exemplo</button><button type="button" class="xs" id="clearEmp">Limpar lista</button></div>
-<p class="hint">Jornada diária: 8 = 8h; 8,4 = 8h24 (permitida só na fase de 42h e em semana de 5 dias). Indisponibilidade: dias de férias ou afastamento, como <i>5-12, 20</i>.</p></div>
-<div class="panel"><h3>4. Cobertura mínima</h3>
-<div class="tscroll"><table class="tbl" id="tbCov"><thead><tr><th>Função</th><th style="width:200px">Pessoas por dia de operação</th><th style="width:230px">Pessoas aos domingos e feriados</th></tr></thead><tbody></tbody></table></div>
-<p class="hint">Informe quantas pessoas cada função precisa por dia em que a empresa opera.</p></div>
+<p class="hint">Jornada diária: 8 = 8h; 8,4 = 8h24. Folga fixa: dia da semana reservado como folga. Indisponibilidade: férias ou afastamento, como <i>5-12, 20</i>.</p></div>
+<div class="panel"><h3>6. Cobertura mínima por dia da semana</h3>
+<div class="tscroll"><table class="tbl" id="tbCov"><thead><tr><th>Função</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom e feriados</th></tr></thead><tbody></tbody></table></div>
+<p class="hint">Informe quantas pessoas cada função precisa em cada dia de operação.</p></div>
 <div class="row-actions" style="margin:0 0 30px"><button type="button" class="btn fill" id="gen">Gerar escala</button><button type="button" class="btn ghost" id="regen">Gerar outra variação</button></div>
 </div>
 <div id="saida" style="display:none">
@@ -101,13 +124,14 @@
 <div class="leg"><span><i style="background:#fff"></i>T trabalho</span><span><i style="background:#ead9c3"></i>F folga</span><span><i style="background:#c9a273"></i>FD folga dominical</span><span><i style="background:#cfc9c3"></i>Fe férias/afastamento</span><span><i style="background:#f3d9d6"></i>trabalho em dia sem operação</span></div></div>
 <div class="panel"><h3>Totais por empregado</h3><div class="tscroll"><table class="tot" id="tot"></table></div></div>
 <div class="panel"><h3>Painel de conformidade</h3><div id="alerts"></div></div>
+<div class="panel" id="depPanel" style="display:none"><h3>Escolhas condicionadas a ACT/CCT, autorização ou decisão do STF</h3><p class="hint" style="margin-top:0">Marque cada item depois de conferir o documento correspondente. A lista é impressa e exportada junto com a escala.</p><div id="deps"></div></div>
 <div class="row-actions noprint" style="margin-bottom:30px"><button type="button" class="btn fill" id="bPdf">Exportar PDF / imprimir</button><button type="button" class="btn ghost" id="bXls">Exportar Excel</button><a class="btn ghost" href="index.html#contato">Falar com o escritório</a></div>
 </div>
+<div class="panel noprint" style="margin-top:6px"><h3>O que este simulador não calcula</h3><ul class="nocalc"><li>Escalas 12x36, turnos ininterruptos de revezamento e tempo parcial.</li><li>Regime de hipersuficiente e contratos com a Administração Pública (prazo em torno de 14/04/2027, 🟣 em disputa).</li><li>Intervalos de interjornada (11h) e intrajornada.</li><li>Remuneração, divisor (220, 210 ou 200), adicionais e banco de horas.</li><li>Regras diferenciadas para ME/EPP e portarias setoriais ainda não publicadas.</li></ul></div>
 <p class="hint" style="margin-top:10px">Para salvar em PDF, escolha “Salvar como PDF” como destino na janela de impressão (orientação paisagem).</p>
 </div></main>
 <footer><div class="wrap"><p>Daniel Censoni &middot; OAB/RN 6079<br>As informações deste site têm caráter exclusivamente informativo, em conformidade com o Provimento nº 205/2021 do Conselho Federal da OAB. Não constituem promessa de resultado nem aconselhamento jurídico individualizado. Este site utiliza o Google Analytics para medir estatísticas de acesso.</p><p>&copy; 2026 Daniel Censoni</p></div></footer>
-<script>
-var ENG=(function(){
+<script>var ENG=(function(){
 function daysIn(y,m){return new Date(y,m,0).getDate();}
 function dowMon(y,m,d){return (new Date(y,m-1,d).getDay()+6)%7;}
 function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
@@ -118,7 +142,10 @@ function nationalHolidays(y,m){
   if(e.getMonth()+1===m)out.push({d:e.getDate(),nome:'Sexta-feira Santa',opera:false});
   return out.sort(function(a,b){return a.d-b.d;});
 }
-function parseDays(str,N){var s={};String(str||'').split(/[;,\s]+/).forEach(function(t){if(!t)return;var r=t.match(/^(\d+)\s*[-–aàe]\s*(\d+)$/);if(r){for(var x=+r[1];x<=+r[2];x++)if(x>=1&&x<=N)s[x]=1;}else if(/^\d+$/.test(t)&&+t>=1&&+t<=N)s[+t]=1;});return Object.keys(s).map(Number);}
+function parseDays(str,N){var s={};String(str||'').split(/[;,\s]+/).forEach(function(t){if(!t)return;var r=t.match(/^(\d+)\s*[-–]\s*(\d+)$/);if(r){for(var x=+r[1];x<=+r[2];x++)if(x>=1&&x<=N)s[x]=1;}else if(/^\d+$/.test(t)&&+t>=1&&+t<=N)s[+t]=1;});return Object.keys(s).map(Number);}
+function phaseOfDate(y,m,d){var t=y*10000+m*100+d;if(t<20261216)return 44;if(t<20271216)return 42;return 40;}
+function regOf(fase){return {fase:fase,rep:fase===44?1:2,cap:fase,div:fase===44?220:(fase===42?210:200)};}
+function transitionMonth(y,m){return (y===2026&&m===12)||(y===2027&&m===12);}
 function buildInfo(cfg){
   var N=daysIn(cfg.ano,cfg.mes),info=[null],weeks=[],cur=null;
   var ev=parseDays(cfg.eventos,N);
@@ -131,17 +158,27 @@ function buildInfo(cfg){
     cur.push(d);
     info.push({d:d,dow:dow,hol:hol,op:op,special:(dow===6||!!hol),week:weeks.length-1});
   }
-  return {N:N,info:info,weeks:weeks};
+  var reg=weeks.map(function(days){
+    var ref=(cfg.trans==='mes')?N:days[days.length-1];
+    return regOf(phaseOfDate(cfg.ano,cfg.mes,ref));
+  });
+  return {N:N,info:info,weeks:weeks,reg:reg};
 }
 function funcOf(e){return (e.funcao||'').trim()||'Geral';}
 function hoursOf(e){var h=parseFloat(e.horas);return (h>0)?h:8;}
-function Kof(cfg,e){if(e.sexo==='F')return 2;if(cfg.atividade==='comercio')return 3;return cfg.domCad?4:Infinity;}
-function maxFull(cfg,e){return Math.max(1,Math.min(5,Math.floor(cfg.fase/hoursOf(e)+1e-9)));}
-function maxW(cfg,e,L){var mf=maxFull(cfg,e);if(L===7)return mf;return Math.max(0,Math.min(mf,L-Math.floor(2*L/7)));}
+function Kof(cfg,e){if(e.sexo==='F')return 2;if(+cfg.domK===3)return 3;return cfg.domCad?4:Infinity;}
+function maxFull(e,reg){if(reg.fase===44)return 6;return Math.max(1,Math.min(5,Math.floor(reg.cap/hoursOf(e)+1e-9)));}
+function maxW(e,L,reg){var mf=maxFull(e,reg);if(L===7)return mf;return Math.max(0,Math.min(mf,L-Math.floor(reg.rep*L/7)));}
+function needOf(cov,info,d,f){var c=cov[f]&&cov[f].w?cov[f].w:[1,1,1,1,1,1,1];var di=info[d];return parseInt(c[(di.hol&&di.op)?6:di.dow],10)||0;}
+function useExc(cfg){return !!(cfg.act&&cfg.actComp&&cfg.excModo&&cfg.excModo!=='off');}
 function generate(cfg,emps,cov,seed){
   var B=buildInfo(cfg),N=B.N,info=B.info,n=emps.length;
   var g=emps.map(function(){var a=[null];for(var i=1;i<=N;i++)a.push('F');return a;});
-  emps.forEach(function(e,i){parseDays(e.indisp,N).forEach(function(d){g[i][d]='Fe';});});
+  var lock=emps.map(function(){return [];});
+  emps.forEach(function(e,i){
+    parseDays(e.indisp,N).forEach(function(d){g[i][d]='Fe';});
+    if(e.fixa!==undefined&&e.fixa!==''&&e.fixa!==null){var fx=+e.fixa;for(var d=1;d<=N;d++)if(info[d].dow===fx)lock[i][d]=true;}
+  });
   var fn=emps.map(funcOf),funcs=[];fn.forEach(function(f){if(funcs.indexOf(f)<0)funcs.push(f);});
   var order=emps.map(function(_,i){return i;});
   if(n>1){var s=((seed||0)%n+n)%n;order=order.slice(s).concat(order.slice(0,s));}
@@ -151,16 +188,16 @@ function generate(cfg,emps,cov,seed){
   var minMonth=Math.ceil(2*N/7);
   function streakOK(i,d){var l=0,r=0,x;for(x=d-1;x>=1&&g[i][x]==='T';x--)l++;for(x=d+1;x<=N&&g[i][x]==='T';x++)r++;return l+1+r<=6;}
   function cnt(d,f){var c=0;for(var i=0;i<n;i++)if(fn[i]===f&&g[i][d]==='T')c++;return c;}
-  function needOf(d,f){var c=cov[f]||{reg:1,dom:1};return parseInt(info[d].special?c.dom:c.reg,10)||0;}
   B.weeks.forEach(function(days,wi){
-    var L=days.length,ww=emps.map(function(){return 0;}),mw=emps.map(function(e){return maxW(cfg,e,L);});
+    var reg=B.reg[wi],L=days.length,ww=emps.map(function(){return 0;}),mw=emps.map(function(e){return maxW(e,L,reg);});
+    function free(i,d){return g[i][d]==='F'&&!lock[i][d];}
     function sunOK(i,d){return info[d].dow!==6||consSun[i]<Kof(cfg,emps[i])-1;}
     function assign(i,d){g[i][d]='T';ww[i]++;monthW[i]++;if(info[d].special)specW[i]++;}
     var od=days.filter(function(d){return info[d].op;});
-    od.sort(function(a,b){var sa=info[a].special?1:0,sb=info[b].special?1:0;if(sa!==sb)return sb-sa;var na=0,nb=0;funcs.forEach(function(f){na+=needOf(a,f);nb+=needOf(b,f);});if(na!==nb)return nb-na;return a-b;});
+    od.sort(function(a,b){var sa=info[a].special?1:0,sb=info[b].special?1:0;if(sa!==sb)return sb-sa;var na=0,nb=0;funcs.forEach(function(f){na+=needOf(cov,info,a,f);nb+=needOf(cov,info,b,f);});if(na!==nb)return nb-na;return a-b;});
     od.forEach(function(d){funcs.forEach(function(f){
-      var need=needOf(d,f);if(!need)return;
-      var cand=order.filter(function(i){return fn[i]===f&&g[i][d]==='F'&&ww[i]<mw[i]&&streakOK(i,d)&&sunOK(i,d);});
+      var need=needOf(cov,info,d,f);if(!need)return;
+      var cand=order.filter(function(i){return fn[i]===f&&free(i,d)&&ww[i]<mw[i]&&streakOK(i,d)&&sunOK(i,d);});
       cand.sort(function(a,b){
         if(info[d].special&&specW[a]!==specW[b])return specW[a]-specW[b];
         if(ww[a]!==ww[b])return ww[a]-ww[b];
@@ -175,23 +212,26 @@ function generate(cfg,emps,cov,seed){
           if(ww[i]>=mw[i])return;
           var best=-1,bc=1e9;
           days.forEach(function(d){
-            if(!info[d].op||info[d].special||g[i][d]!=='F'||!streakOK(i,d))return;
+            if(!info[d].op||info[d].special||!free(i,d)||!streakOK(i,d))return;
             var c=cnt(d,fn[i]);if(c<bc){bc=c;best=d;}
           });
           if(best>0){assign(i,best);changed=true;}
         });
       }
     }
-    if(cfg.act&&cfg.allowExc){
+    if(useExc(cfg)&&reg.rep===2){
       od.forEach(function(d){funcs.forEach(function(f){
-        var need=needOf(d,f);
+        var need=needOf(cov,info,d,f);
         while(cnt(d,f)<need){
           var cand=order.filter(function(i){
-            if(fn[i]!==f||g[i][d]!=='F'||ww[i]>=6||!streakOK(i,d)||!sunOK(i,d))return false;
-            var fo=0,x;for(x=1;x<=days[days.length-1];x++)if(g[i][x]==='F')fo++;
-            fo--;
-            for(var w2=wi+1;w2<B.weeks.length;w2++)fo+=Math.ceil(2*B.weeks[w2].length/7);
-            return fo>=minMonth;});
+            if(fn[i]!==f||!free(i,d)||ww[i]>=6||!streakOK(i,d)||!sunOK(i,d))return false;
+            if(cfg.excModo==='cons'){
+              var fo=0,x;for(x=1;x<=days[days.length-1];x++)if(g[i][x]==='F')fo++;
+              fo--;
+              for(var w2=wi+1;w2<B.weeks.length;w2++)fo+=Math.ceil(2*B.weeks[w2].length/7);
+              return fo>=minMonth;
+            }
+            return true;});
           if(!cand.length)break;
           cand.sort(function(a,b){return ww[a]-ww[b]||pos[a]-pos[b];});
           assign(cand[0],d);
@@ -205,102 +245,118 @@ function generate(cfg,emps,cov,seed){
 }
 function fmtH(h){var t=Math.round(h*60),H=Math.floor(t/60),M=t%60;return M?H+'h'+(M<10?'0':'')+M:H+'h';}
 function dd(d,m){return (d<10?'0':'')+d+'/'+(m<10?'0':'')+m;}
-var R_SEM='EC 141/2026; Portaria MTE 2.041/2026, arts. 4º e 5º';
-var R_ACT='EC 141/2026; Portaria MTE 2.041/2026, arts. 4º e 5º (regime compensatório em ACT/CCT)';
-var R_386='CLT, art. 386';
-var R_101='Lei 10.101/2000';
-var R_PORT='Portaria MTE 2.041/2026, art. 5º, §5º';
-var R_DEC='Súmula 146 do TST; Lei 605/1949, art. 9º';
-var R_7D='CLT, art. 67; OJ 410 da SDI-1 do TST';
-var R_DOM='Lei 605/1949, arts. 7º e 8º; Lei 10.101/2000, arts. 6º e 6º-A (comércio); ACT/CCT aplicável';
-var R_JOR='CF, art. 7º, XIII; EC 141/2026';
+var R_SEM='EC 141/2026, art. 7º, XV; Portaria MTE 2.041/2026, art. 4º, caput e § 1º';
+var R_ANT='Regime anterior à EC 141/2026 (44h e 1 repouso semanal), até 15/12/2026';
+var R_ACT='EC 141/2026, art. 7º, § 2º; Portaria MTE 2.041/2026, art. 4º, §§ 3º, 4º e 7º';
+var R_STF='Cautelar do STF nas ADIs 8.041 e 8.042 (12/11/2026), item IV — em disputa';
+var R_386='CLT, art. 386; Portaria MTE 2.041/2026, art. 5º, § 3º';
+var R_101='Lei 10.101/2000, art. 6º, parágrafo único; Portaria MTE 2.041/2026, art. 5º, § 4º';
+var R_PORT='Portaria MTE 2.041/2026, art. 5º, § 5º ("preferencialmente")';
+var R_DEC='Portaria MTE 2.041/2026, art. 5º, § 6º; Lei 605/1949, art. 9º; Súmula 146 do TST';
+var R_7D='Portaria MTE 2.041/2026, art. 4º, § 3º; FAQ do MTE (perg. 11); OJ 410 da SDI-1 do TST';
+var R_DOM='Lei 605/1949, arts. 7º e 8º; Portaria MTE 2.041/2026, art. 5º, caput e § 1º; Portaria MTP 671/2021; no comércio, Lei 10.101/2000, arts. 6º e 6º-A e legislação municipal';
+var R_JOR='CF, art. 7º, XIII; EC 141/2026, art. 6º';
+var R_824='Cautelar do STF (ADIs 8.041/8.042), item I; EC 141/2026, art. 7º; FAQ do MTE (perg. 15)';
+var R_INS='Portaria MTE 2.041/2026, art. 15';
+var R_FER='CLT, art. 134, § 3º; Portaria MTE 2.041/2026, art. 4º, § 5º';
 function validate(cfg,emps,cov,g){
   var B=buildInfo(cfg),N=B.N,info=B.info,n=emps.length,m=cfg.mes;
   var fn=emps.map(funcOf),alerts=[],per=[];
-  var minMonth=Math.ceil(2*N/7),cap=cfg.fase;
+  var minMonth=Math.ceil(2*N/7);
   var A={};function add(key,sev,titulo,regra,item){if(!A[key]){A[key]={sev:sev,titulo:titulo,regra:regra,itens:[]};alerts.push(A[key]);}if(item)A[key].itens.push(item);}
-  var excUsed=false;
+  var excUsed=false,saldo={};
+  var anyH8=false;
   emps.forEach(function(e,i){
-    var h=hoursOf(e),nome=e.nome||('Empregado '+(i+1)),weeks=[],monthFolgas=0,monthWork=0;
-    var feTotal=0;
+    var h=hoursOf(e),nome=e.nome||('Empregado '+(i+1)),weeks=[],monthFolgas=0,monthWork=0,feTotal=0,limMes=0;
     for(var d=1;d<=N;d++){if(g[i][d]==='F')monthFolgas++;if(g[i][d]==='T')monthWork++;if(g[i][d]==='Fe')feTotal++;}
     B.weeks.forEach(function(days,wi){
-      var L=days.length,work=0,fol=0,fe=0;
+      var L=days.length,work=0,fol=0,fe=0,reg=B.reg[wi];
       days.forEach(function(d){if(g[i][d]==='T')work++;else if(g[i][d]==='F')fol++;else fe++;});
-      weeks.push({L:L,work:work,folgas:fol,fe:fe,hours:work*h});
+      weeks.push({L:L,work:work,folgas:fol,fe:fe,hours:work*h,reg:reg});
+      limMes+=reg.cap*L/7;
     });
-    // streak
-    var run=0,maxrun=0,runEnd=0;
+    var run=0;
     for(var d2=1;d2<=N+1;d2++){
-      if(d2<=N&&g[i][d2]==='T'){run++;}else{if(run>6)add('streak',cfg.act&&cfg.allowExc?'r':'y','Mais de 6 dias seguidos de trabalho',R_7D,nome+': '+run+' dias seguidos até '+dd(d2-1,m));run=0;}
+      if(d2<=N&&g[i][d2]==='T'){run++;}else{if(run>=7)add('streak','r','7 ou mais dias seguidos de trabalho',R_7D,nome+': '+run+' dias seguidos até '+dd(d2-1,m)+' (máximo: 6)');run=0;}
     }
-    // folgas semanais
     weeks.forEach(function(w,wi){
-      var req=w.L===7?2:Math.floor(2*w.L/7);
-      if(w.fe>0)return;
-      if(w.folgas>=req)return;
+      var reg=w.reg,req=w.L===7?reg.rep:Math.floor(reg.rep*w.L/7);
+      if(w.fe>0||w.folgas>=req)return;
       var defi=req-w.folgas;
-      var so=weeks[wi];
-      if(cfg.act&&cfg.allowExc&&w.L===7&&w.folgas===1){
+      if(useExc(cfg)&&reg.rep===2&&w.L===7&&w.folgas===1){
         excUsed=true;
-        var okRun=true;
-        add('exc','y','Semana com 1 folga apoiada em ACT/CCT',R_ACT,nome+': semana '+(wi+1)+' (confira se o instrumento coletivo autoriza)');
+        add('exc','y','Semana com 1 folga, apoiada em ACT/CCT (confirme a cláusula)',R_ACT,nome+': semana '+(wi+1));
+        saldo[nome]=(saldo[nome]||0)+1;
       }else{
-        add('folga','r','Folgas semanais abaixo do exigido (2 de 24h por semana)',R_SEM+'; '+R_DEC,nome+': semana '+(wi+1)+' com '+w.folgas+' folga(s) — '+defi+' dia(s) trabalhado(s) em folga: pagamento em dobro');
+        add('folga','r',reg.rep===2?'Folgas semanais abaixo do exigido (2 de 24h por semana)':'Folga semanal ausente (1 repouso de 24h)',reg.rep===2?R_SEM+'; '+R_DEC:R_ANT+'; '+R_DEC,nome+': semana '+(wi+1)+' com '+w.folgas+' folga(s) — '+defi+' dia(s) trabalhado(s) em folga: pagamento em dobro, salvo folga compensatória na mesma semana');
       }
     });
-    if(excUsed&&cfg.act&&cfg.allowExc&&monthFolgas<minMonth)add('excm','r','Mês com folgas abaixo do mínimo do regime compensatório',R_ACT,nome+': '+monthFolgas+' folga(s) no mês; mínimo '+minMonth);
-    // horas
+    if(excUsed&&cfg.excModo==='cons'&&monthFolgas<minMonth)add('excm','r','Mês com menos repousos que o mínimo do regime compensatório (⌈2 × dias ÷ 7⌉ = '+minMonth+')',R_ACT,nome+': '+monthFolgas+' folga(s) no mês');
     weeks.forEach(function(w,wi){
-      var days=B.weeks[wi];
-      if(w.L===7&&w.fe===0&&w.hours>cap+1e-9)add('hsem','r','Carga semanal acima de '+cap+'h',R_JOR,nome+': semana '+(wi+1)+' com '+fmtH(w.hours)+' ('+fmtH(w.hours-cap)+' de excesso)');
-      else if(w.L<7&&w.hours>cap+1e-9)add('hsem','r','Carga semanal acima de '+cap+'h',R_JOR,nome+': semana parcial '+(wi+1)+' com '+fmtH(w.hours));
+      var reg=w.reg;
+      if(reg.fase===44)return;
+      if(w.L===7&&w.fe===0&&w.hours>reg.cap+1e-9)add('hsem','r','Carga semanal acima de '+reg.cap+'h',R_JOR,nome+': semana '+(wi+1)+' com '+fmtH(w.hours)+' ('+fmtH(w.hours-reg.cap)+' de horas extras)');
+      else if(w.L<7&&w.hours>reg.cap+1e-9)add('hsem','r','Carga semanal acima de '+reg.cap+'h',R_JOR,nome+': semana parcial '+(wi+1)+' com '+fmtH(w.hours));
+      if(h>8+1e-9){
+        anyH8=true;
+        if(reg.fase===40)add('h40','r','Jornada diária acima de 8h na fase de 40h',R_JOR,nome+': '+fmtH(h)+' por dia');
+        else if(reg.fase===42){
+          if(h>8.4+1e-9)add('h84','r','Jornada diária acima de 8h24',R_824,nome+': '+fmtH(h)+' por dia');
+          else if(w.work>5)add('h845','r','Jornada de 8h24 só vale em semana de até 5 dias de trabalho',R_824,nome+': semana '+(wi+1)+' com '+w.work+' dias de '+fmtH(h));
+          else if(!(cfg.act&&cfg.actAmpl)){
+            if(cfg.act)add('h84x','y','🔵 8h24 com ACT/CCT que não prevê a ampliação diária: confira o instrumento',R_824,nome+': '+fmtH(h)+' por dia');
+            else add('h84s','y','🟣 8h24 sem ACT/CCT: admitida pela cautelar do STF, ainda não confirmada pelo Plenário',R_824+'. O FAQ do MTE exige acordo de compensação; se a cautelar cair, os 24 minutos podem ser cobrados como extras. Alternativa segura: 5 × 8h (40h)',nome+': '+fmtH(h)+' por dia');
+          }
+          if(cfg.insalubre&&!cfg.insalAut)add('insal','r','Atividade insalubre acima de 8h sem 12x36, ACT/CCT expressa ou autorização da SRTE',R_INS,nome+': '+fmtH(h)+' por dia');
+        }else if(reg.fase===44){add('h44','y','Jornada diária acima de 8h exige compensação válida','CLT, arts. 58 e 59',nome+': '+fmtH(h)+' por dia');}
+      }
     });
-    if(cfg.fase===40){if(h>8)add('hdia','r','Jornada diária acima de 8h na fase de 40h',R_JOR,nome+': '+fmtH(h)+' por dia');}
-    else{
-      if(h>8.4+1e-9)add('hdia','r','Jornada diária acima de 8h24',R_JOR,nome+': '+fmtH(h)+' por dia');
-      else if(h>8+1e-9){weeks.forEach(function(w,wi){if(w.work>5)add('hdia2','r','Jornada de 8h24 só vale em semana de até 5 dias de trabalho',R_JOR,nome+': semana '+(wi+1)+' com '+w.work+' dias de '+fmtH(h));});}
-    }
-    // domingos
     var K=Kof(cfg,e),cons=Math.max(0,parseInt(e.carry,10)||0),domFolga=0,domTot=0;
     for(var d3=1;d3<=N;d3++){if(info[d3].dow!==6)continue;domTot++;
       if(g[i][d3]==='T'){cons++;if(cons>=K){
         var key,sev,regra,tit;
         if(K===2){key='k2';sev='r';regra=R_386;tit='Mulheres: sem 1 domingo de folga a cada 2 semanas';}
-        else if(K===3){key='k3';sev='r';regra=R_101;tit='Comércio: sem 1 domingo de folga a cada 3 semanas';}
-        else{key='k4';sev='y';regra=R_PORT+' ("preferencialmente")';tit='Sem 1 domingo de folga a cada 4 semanas (regra preferencial)';}
+        else if(K===3){key='k3';sev='r';regra=R_101;tit='Sem 1 domingo de folga a cada 3 semanas (regra do comércio em geral)';}
+        else{key='k4';sev='y';regra=R_PORT;tit='Sem 1 domingo de folga a cada 4 semanas (regra preferencial)';}
         add(key,sev,tit,regra,nome+': trabalha '+K+' domingos seguidos até '+dd(d3,m));
       }}else{cons=0;if(g[i][d3]==='F')domFolga++;}
     }
-    if(K===Infinity){
-      var c2=0;for(var d4=1;d4<=N;d4++){if(info[d4].dow!==6)continue;if(g[i][d4]==='T'){c2++;if(c2>=4)add('k4off','r','Domingo de folga a cada 4 semanas desligado: risco alto',R_PORT,nome+': '+c2+' domingos seguidos trabalhados até '+dd(d4,m));}else c2=0;}
-    }
-    // trabalho em dia sem operação
+    if(K===Infinity){var c2=0;for(var d4=1;d4<=N;d4++){if(info[d4].dow!==6)continue;if(g[i][d4]==='T'){c2++;if(c2>=4)add('k4off','r','Domingo de folga a cada 4 semanas desligado: risco alto',R_PORT,nome+': '+c2+' domingos seguidos trabalhados até '+dd(d4,m));}else c2=0;}}
     for(var d5=1;d5<=N;d5++){if(g[i][d5]==='T'&&!info[d5].op)add('closed','y','Trabalho em dia sem operação prevista','Conferir a escala',nome+': '+dd(d5,m));}
-    per.push({nome:nome,weeks:weeks,folgasMes:monthFolgas,domFolga:domFolga,domTot:domTot,horasMes:monthWork*h,workMes:monthWork,fe:feTotal,h:h});
+    // férias: início nos 2 dias que antecedem feriado ou domingo
+    for(var d6=1;d6<=N;d6++){if(g[i][d6]==='Fe'&&(d6===1||g[i][d6-1]!=='Fe')&&d6>1){
+      var bad=false;for(var k=1;k<=2;k++){var q=d6+k;if(q<=N&&(info[q].hol||info[q].dow===6))bad=true;}
+      if(bad)add('fer','y','Início de férias nos 2 dias que antecedem feriado ou repouso (confira a escala do empregado)',R_FER,nome+': férias iniciam em '+dd(d6,m));
+    }}
+    per.push({nome:nome,weeks:weeks,folgasMes:monthFolgas,domFolga:domFolga,domTot:domTot,horasMes:monthWork*h,limMes:limMes,workMes:monthWork,fe:feTotal,h:h});
   });
-  // autorização domingo/feriado
+  if(excUsed&&cfg.excModo==='cautelar'){Object.keys(saldo).forEach(function(k){add('saldo','y','Repousos a compensar (modo cautelar do STF): o saldo deve ser integralmente compensado, nunca suprimido',R_STF,k+': '+saldo[k]+' repouso(s) em aberto');});}
   var opSun=[],opHol=[];
-  for(var d6=1;d6<=N;d6++){if(!info[d6].op)continue;if(info[d6].hol)opHol.push(d6);else if(info[d6].dow===6)opSun.push(d6);}
+  for(var d7=1;d7<=N;d7++){if(!info[d7].op)continue;if(info[d7].hol)opHol.push(d7);else if(info[d7].dow===6)opSun.push(d7);}
   if(opSun.length||opHol.length){
     var lista=opSun.concat(opHol).sort(function(a,b){return a-b;}).map(function(d){return dd(d,m);}).join(', ');
     if(cfg.auth==='nao')add('auth','r','Operação em domingo/feriado sem autorização',R_DOM,'Dias: '+lista);
     else if(cfg.auth==='nsei')add('auth','y','Operação em domingo/feriado: autorização não confirmada',R_DOM,'Dias: '+lista+' — confirme a exigência técnica, a autorização permanente ou o ACT/CCT aplicável');
+    if(opHol.length)add('fercom','y','Feriado com operação: no comércio, só com autorização em convenção coletiva e legislação municipal; nas demais atividades, exigência técnica/autorização','Lei 10.101/2000, art. 6º-A; Lei 605/1949, art. 8º','Feriados: '+opHol.map(function(d){return dd(d,m);}).join(', '));
   }
-  // cobertura
   var funcs=[];fn.forEach(function(f){if(funcs.indexOf(f)<0)funcs.push(f);});
-  var short=0;
-  for(var d7=1;d7<=N;d7++){if(!info[d7].op)continue;funcs.forEach(function(f){
-    var c=cov[f]||{reg:1,dom:1},need=parseInt(info[d7].special?c.dom:c.reg,10)||0,have=0;
-    for(var i2=0;i2<n;i2++)if(fn[i2]===f&&g[i2][d7]==='T')have++;
-    if(have<need){short++;add('cob','y','Cobertura mínima não atendida','Parâmetro informado por você',dd(d7,m)+' — '+f+': '+have+' de '+need);}
+  for(var d8=1;d8<=N;d8++){if(!info[d8].op)continue;funcs.forEach(function(f){
+    var need=needOf(cov,info,d8,f),have=0;
+    for(var i2=0;i2<n;i2++)if(fn[i2]===f&&g[i2][d8]==='T')have++;
+    if(have<need)add('cob','y','Cobertura mínima não atendida','Parâmetro informado por você',dd(d8,m)+' — '+f+': '+have+' de '+need);
   });}
+  var deps=[];
+  if(useExc(cfg))deps.push({key:'comp',tag:'⚪ Depende de ACT/CCT',titulo:'Regime compensatório de repousos (semana com 1 folga)',texto:'Confira no instrumento coletivo a cláusula que autoriza a compensação. '+(cfg.excModo==='cons'?'Modo conservador: mínimo de '+minMonth+' repousos no mês e no máximo 6 dias seguidos de trabalho.':'Modo cautelar do STF (🟣 em disputa): a convenção pode diferir os repousos, mas jamais suprimi-los.')});
+  if(cfg.act&&cfg.actAmpl&&anyH8)deps.push({key:'ampl',tag:'⚪ Depende de ACT/CCT',titulo:'Ampliação da jornada diária (8h24) na fase de 42h',texto:'Confira a cláusula do ACT/CCT que amplia a jornada diária (EC 141/2026, art. 7º) e mantém os 2 repousos.'});
+  if(!cfg.act&&anyH8&&B.reg.some(function(r){return r.fase===42;}))deps.push({key:'stf',tag:'🟣 Em disputa (STF)',titulo:'8h24 sem ACT/CCT',texto:'Permitida pela cautelar do STF até 15/12/2027, ainda sem julgamento do Plenário; o MTE entende que exige acordo de compensação.'});
+  if(opHol.length)deps.push({key:'fer',tag:'⚪ Depende de ACT/CCT (comércio)',titulo:'Trabalho em feriados',texto:'No comércio em geral exige autorização em convenção coletiva e observância da lei municipal (Lei 10.101/2000, art. 6º-A). Nas demais atividades, exigência técnica ou autorização.'});
+  if(opSun.length)deps.push({key:'dom',tag:'Autorização do MTE / exigência técnica',titulo:'Trabalho aos domingos',texto:'Exige exigência técnica ou autorização (Lei 605/1949; Portaria MTP 671/2021) e escala de revezamento mensal em quadro sujeito à fiscalização. No comércio, observar também a lei municipal.'});
+  if(cfg.insalubre&&anyH8)deps.push({key:'ins',tag:'⚪ Depende de ACT/CCT ou da SRTE',titulo:'Jornada acima de 8h em atividade insalubre',texto:'Só com 12x36, ACT/CCT que autorize expressamente ou autorização da chefia de SST da SRTE (Portaria MTE 2.041/2026, art. 15).'});
   var red=0,yel=0;alerts.forEach(function(a){if(a.sev==='r')red++;else yel++;});
-  return {alerts:alerts,per:per,weeks:B.weeks,red:red,yel:yel,status:red?'r':(yel?'y':'g'),minMonth:minMonth,info:info,N:N};
+  return {alerts:alerts,deps:deps,per:per,weeks:B.weeks,reg:B.reg,red:red,yel:yel,status:red?'r':(yel?'y':'g'),minMonth:minMonth,info:info,N:N};
 }
-return {daysIn:daysIn,dowMon:dowMon,nationalHolidays:nationalHolidays,parseDays:parseDays,buildInfo:buildInfo,generate:generate,validate:validate,fmtH:fmtH,funcOf:funcOf,hoursOf:hoursOf,Kof:Kof,dd:dd};
+return {daysIn:daysIn,dowMon:dowMon,nationalHolidays:nationalHolidays,parseDays:parseDays,buildInfo:buildInfo,generate:generate,validate:validate,fmtH:fmtH,funcOf:funcOf,hoursOf:hoursOf,Kof:Kof,dd:dd,transitionMonth:transitionMonth,regOf:regOf,phaseOfDate:phaseOfDate};
 })();
-
 
 (function(){
 var $=function(s){return document.querySelector(s);};
@@ -312,46 +368,67 @@ function init(){
   $('#mes').innerHTML=MESES.map(function(m,i){return '<option value="'+(i+1)+'">'+m+'</option>';}).join('');
   $('#mes').value='12';
   $('#opdays').innerHTML=DOWL.map(function(n,i){return '<label><input type="checkbox" data-d="'+i+'" '+(i<6?'checked':'')+'> '+n+'</label>';}).join('');
-  loadHol();loadExample();covRender();syncAct();
-  $('#mes').onchange=$('#ano').onchange=function(){if(!holEdited)loadHol();};
-  $('#act').onchange=syncAct;
+  loadHol();loadExample();covRender();syncAct();syncDom();syncPeriod();
+  $('#mes').onchange=$('#ano').onchange=function(){if(!holEdited)loadHol();syncPeriod();};
+  $('#act').onchange=syncAct;$('#actComp').onchange=syncAct;
+  $('#domK').onchange=syncDom;
+  $('#opdays').onchange=syncDom;$('#auth').onchange=syncDom;
   $('#addHol').onclick=function(){holEdited=true;addHolRow({d:'',nome:'',opera:false});};
   $('#tbHol').onclick=function(e){if(e.target.dataset.rm!==undefined){holEdited=true;e.target.closest('tr').remove();}};
   $('#tbHol').oninput=function(){holEdited=true;};
-  $('#addEmp').onclick=function(){addEmpRow({nome:'',funcao:'Geral',sexo:'M',horas:8,indisp:'',carry:0});covRender();};
+  $('#addEmp').onclick=function(){addEmpRow({nome:'',funcao:'Geral',sexo:'M',horas:8,fixa:'',indisp:'',carry:0});covRender();};
   $('#loadEx').onclick=function(){loadExample();covRender();};
   $('#clearEmp').onclick=function(){$('#tbEmp tbody').innerHTML='';covRender();};
   $('#tbEmp').onclick=function(e){if(e.target.dataset.rm!==undefined){e.target.closest('tr').remove();covRender();}};
   $('#tbEmp').onchange=covRender;
-  $('#tbCov').oninput=function(e){var r=e.target.closest('tr');if(!r)return;cov[r.dataset.f]={reg:r.querySelector('.cr').value,dom:r.querySelector('.cd').value};};
+  $('#tbCov').oninput=function(e){var r=e.target.closest('tr');if(!r)return;cov[r.dataset.f]={w:Array.prototype.map.call(r.querySelectorAll('.cw'),function(x){return x.value;})};};
   $('#gen').onclick=function(){seed=0;run();};
   $('#regen').onclick=function(){seed++;run();};
   $('#grade').onclick=cellClick;
+  $('#deps').onchange=function(e){if(last&&e.target.dataset.k)last.confirm[e.target.dataset.k]=e.target.checked;};
   $('#bPdf').onclick=function(){window.print();};
   $('#bXls').onclick=exportXls;
 }
-function syncAct(){var on=$('#act').value==='sim';$('#allowExc').disabled=!on;if(!on)$('#allowExc').checked=false;$('#excWrap').style.opacity=on?1:.5;}
+function syncAct(){var on=$('#act').value==='sim';
+  ['#actComp','#actAmpl'].forEach(function(s){$(s).disabled=!on;if(!on)$(s).checked=false;});
+  var comp=on&&$('#actComp').checked;$('#excModo').disabled=!comp;
+  $('#optComp').classList.toggle('off',!on);$('#optAmpl').classList.toggle('off',!on);}
+function syncDom(){
+  var dom=document.querySelector('#opdays input[data-d="6"]').checked;
+  var hol=false;
+  $('#ressDom').style.display=dom?'block':'none';
+  $('#domCadWrap').style.opacity=$('#domK').value==='4'?1:.5;
+  $('#domCad').disabled=$('#domK').value!=='4';
+}
+function syncPeriod(){
+  var y=+$('#ano').value||2026,m=+$('#mes').value;
+  $('#transWrap').style.display=ENG.transitionMonth(y,m)?'block':'none';
+  var last=new Date(y,m,0).getDate(),ph={};
+  for(var d=1;d<=last;d++)ph[ENG.phaseOfDate(y,m,d)]=1;
+  $('#regChips').innerHTML=Object.keys(ph).map(function(k){var r=ENG.regOf(+k);return '<span class="chip">Fase de '+r.fase+'h · '+r.rep+' repouso'+(r.rep>1?'s':'')+(r.rep>1?' semanais':' semanal')+' · divisor '+r.div+'</span>';}).join('');
+}
 function addHolRow(h){var tr=document.createElement('tr');tr.innerHTML='<td><input type="number" class="hd" min="1" max="31" value="'+esc(h.d)+'"></td><td><input type="text" class="hn" value="'+esc(h.nome)+'"></td><td><select class="ho"><option value="0"'+(h.opera?'':' selected')+'>Não opera</option><option value="1"'+(h.opera?' selected':'')+'>Opera</option></select></td><td><button type="button" class="xs" data-rm>Remover</button></td>';$('#tbHol tbody').appendChild(tr);}
 function loadHol(){$('#tbHol tbody').innerHTML='';ENG.nationalHolidays(+$('#ano').value,+$('#mes').value).forEach(addHolRow);}
-function addEmpRow(e){var tr=document.createElement('tr');tr.innerHTML='<td><input type="text" class="en" value="'+esc(e.nome)+'" placeholder="Nome"></td><td><input type="text" class="ef" value="'+esc(e.funcao)+'" placeholder="Função"></td><td><select class="es"><option value="M"'+(e.sexo==='M'?' selected':'')+'>Masculino</option><option value="F"'+(e.sexo==='F'?' selected':'')+'>Feminino</option></select></td><td><input type="number" class="eh" step="0.1" min="1" max="12" value="'+esc(e.horas)+'"></td><td><input type="text" class="ei" value="'+esc(e.indisp)+'" placeholder="ex.: 5-12"></td><td><input type="number" class="ec" min="0" max="5" value="'+esc(e.carry)+'"></td><td><button type="button" class="xs" data-rm>Remover</button></td>';$('#tbEmp tbody').appendChild(tr);}
-function loadExample(){$('#tbEmp tbody').innerHTML='';[['Empregado A','Atendimento','F'],['Empregado B','Atendimento','M'],['Empregado C','Atendimento','F'],['Empregado D','Atendimento','M'],['Empregado E','Atendimento','M'],['Empregado F','Caixa','F'],['Empregado G','Caixa','M'],['Empregado H','Caixa','M']].forEach(function(r){addEmpRow({nome:r[0],funcao:r[1],sexo:r[2],horas:8,indisp:'',carry:0});});cov={Atendimento:{reg:3,dom:2},Caixa:{reg:2,dom:1}};}
-function readEmps(){return Array.prototype.map.call($('#tbEmp tbody').rows,function(r){return {nome:r.querySelector('.en').value.trim(),funcao:r.querySelector('.ef').value.trim(),sexo:r.querySelector('.es').value,horas:r.querySelector('.eh').value,indisp:r.querySelector('.ei').value,carry:r.querySelector('.ec').value};});}
+function addEmpRow(e){var tr=document.createElement('tr');tr.innerHTML='<td><input type="text" class="en" value="'+esc(e.nome)+'" placeholder="Nome"></td><td><input type="text" class="ef" value="'+esc(e.funcao)+'" placeholder="Função"></td><td><select class="es"><option value="M"'+(e.sexo==='M'?' selected':'')+'>Masculino</option><option value="F"'+(e.sexo==='F'?' selected':'')+'>Feminino</option></select></td><td><input type="number" class="eh" step="0.1" min="1" max="12" value="'+esc(e.horas)+'"></td><td><select class="ex">'+['Automático','Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(function(n,k){var v=k?String(k-1):'';return '<option value="'+v+'"'+(String(e.fixa)===v?' selected':'')+'>'+n+'</option>';}).join('')+'</select></td><td><input type="text" class="ei" value="'+esc(e.indisp)+'" placeholder="ex.: 5-12"></td><td><input type="number" class="ec" min="0" max="5" value="'+esc(e.carry)+'"></td><td><button type="button" class="xs" data-rm>Remover</button></td>';$('#tbEmp tbody').appendChild(tr);}
+function loadExample(){$('#tbEmp tbody').innerHTML='';[['Empregado A','Atendimento','F'],['Empregado B','Atendimento','M'],['Empregado C','Atendimento','F'],['Empregado D','Atendimento','M'],['Empregado E','Atendimento','M'],['Empregado F','Caixa','F'],['Empregado G','Caixa','M'],['Empregado H','Caixa','M']].forEach(function(r){addEmpRow({nome:r[0],funcao:r[1],sexo:r[2],horas:8,fixa:'',indisp:'',carry:0});});cov={Atendimento:{w:[3,3,3,3,3,3,2]},Caixa:{w:[2,2,2,2,2,2,1]}};}
+function readEmps(){return Array.prototype.map.call($('#tbEmp tbody').rows,function(r){return {nome:r.querySelector('.en').value.trim(),funcao:r.querySelector('.ef').value.trim(),sexo:r.querySelector('.es').value,horas:r.querySelector('.eh').value,fixa:r.querySelector('.ex').value,indisp:r.querySelector('.ei').value,carry:r.querySelector('.ec').value};});}
 function covRender(){
   var emps=readEmps(),fs=[];emps.forEach(function(e){var f=ENG.funcOf(e);if(fs.indexOf(f)<0)fs.push(f);});
   var oldCov=cov;cov={};
-  $('#tbCov tbody').innerHTML=fs.map(function(f){var c=oldCov[f]||{reg:1,dom:1};cov[f]={reg:c.reg,dom:c.dom};return '<tr data-f="'+esc(f)+'"><td>'+esc(f)+'</td><td><input type="number" class="cr" min="0" max="99" value="'+esc(c.reg)+'"></td><td><input type="number" class="cd" min="0" max="99" value="'+esc(c.dom)+'"></td></tr>';}).join('');
+  $('#tbCov tbody').innerHTML=fs.map(function(f){var c=(oldCov[f]&&oldCov[f].w)?oldCov[f]:{w:[1,1,1,1,1,1,1]};cov[f]={w:c.w.slice()};return '<tr data-f="'+esc(f)+'"><td>'+esc(f)+'</td>'+c.w.map(function(x){return '<td><input type="number" class="cw" min="0" max="99" value="'+esc(x)+'" style="min-width:52px"></td>';}).join('')+'</tr>';}).join('');
 }
 function readCfg(){
   var opd=[];document.querySelectorAll('#opdays input').forEach(function(c){opd[+c.dataset.d]=c.checked;});
   var hol=Array.prototype.map.call($('#tbHol tbody').rows,function(r){return {d:+r.querySelector('.hd').value,nome:r.querySelector('.hn').value,opera:r.querySelector('.ho').value==='1'};}).filter(function(h){return h.d>=1&&h.d<=31;});
-  return {empresa:$('#empresa').value.trim(),mes:+$('#mes').value,ano:+$('#ano').value||2026,atividade:$('#atividade').value,auth:$('#auth').value,act:$('#act').value==='sim',fase:+$('#fase').value,opDays:opd,eventos:$('#eventos').value,feriados:hol,domCad:$('#domCad').checked,preencher:$('#preencher').checked,allowExc:$('#allowExc').checked&&$('#act').value==='sim'};
+  var act=$('#act').value==='sim';
+  return {empresa:$('#empresa').value.trim(),mes:+$('#mes').value,ano:+$('#ano').value||2026,auth:$('#auth').value,act:act,actComp:act&&$('#actComp').checked,actAmpl:act&&$('#actAmpl').checked,excModo:(act&&$('#actComp').checked)?$('#excModo').value:'off',trans:ENG.transitionMonth(+$('#ano').value||2026,+$('#mes').value)?$('#trans').value:'dia16',domK:+$('#domK').value,domCad:$('#domK').value==='4'?$('#domCad').checked:true,opDays:opd,eventos:$('#eventos').value,feriados:hol,preencher:$('#preencher').checked,insalubre:$('#insalubre').checked,insalAut:$('#insalAut').checked};
 }
 function run(){
   var cfg=readCfg(),emps=readEmps();
   if(!emps.length){alert('Inclua ao menos um empregado.');return;}
-  var c={};emps.forEach(function(e){var f=ENG.funcOf(e);c[f]=cov[f]||{reg:1,dom:1};});
+  var c={};emps.forEach(function(e){var f=ENG.funcOf(e);c[f]=cov[f]||{w:[1,1,1,1,1,1,1]};});
   var g=ENG.generate(cfg,emps,c,seed);
-  last={cfg:cfg,emps:emps,cov:c,g:g};
+  last={cfg:cfg,emps:emps,cov:c,g:g,confirm:{}};
   $('#saida').style.display='block';render();
   $('#saida').scrollIntoView({behavior:'smooth'});
 }
@@ -363,8 +440,8 @@ function cellClick(e){
 }
 function render(){
   var L=last,cfg=L.cfg,v=ENG.validate(cfg,L.emps,L.cov,L.g),info=v.info,N=v.N;
-  var title='Escala 5x2 — '+(cfg.empresa?cfg.empresa+' — ':'')+MESES[cfg.mes-1]+' de '+cfg.ano+' ('+cfg.fase+'h semanais)';
-  $('#sTitle').textContent=title;$('#pTitle').textContent=title+' · Ferramenta de apoio; não substitui análise jurídica (base normativa 03/12/2026)';
+  var title='Escala 5x2 — '+(cfg.empresa?cfg.empresa+' — ':'')+MESES[cfg.mes-1]+' de '+cfg.ano+'';
+  $('#sTitle').textContent=title;$('#pTitle').textContent=title+' · Ferramenta de apoio; não substitui análise jurídica (modo de testes; regulamentos vigentes até 03/12/2026)';
   var pill=$('#sPill');pill.className='pill '+v.status;pill.textContent=v.status==='g'?'Sem alertas':(v.status==='y'?'Atenção: '+v.yel+' alerta(s)':'Risco: '+v.red+' alerta(s) vermelho(s)'+(v.yel?' e '+v.yel+' amarelo(s)':''));
   var h='<thead><tr><th class="nm">Empregado</th>';
   for(var d=1;d<=N;d++){var f=info[d];h+='<th class="'+(f.dow===0?'wk ':'')+(f.hol?'hol':(f.dow===6?'sun':''))+'" title="'+esc(f.hol?f.hol.nome:'')+'">'+DOWL[f.dow]+'<br>'+d+'</th>';}
@@ -375,9 +452,9 @@ function render(){
       h+='<td class="c '+cls+(s==='T'&&!f.op?' closed':'')+(f.dow===0?' wk':'')+(!f.op&&s!=='T'?' closed':'')+'" data-i="'+i+'" data-d="'+d+'" title="'+esc(DOWL[f.dow]+' '+ENG.dd(d,cfg.mes)+(f.hol?' — '+f.hol.nome:'')+(f.op?'':' (sem operação)'))+'">'+txt+'</td>';}
     h+='</tr>';});
   h+='</tbody>';$('#grade').innerHTML=h;
-  var t='<thead><tr><th>Empregado</th>';v.weeks.forEach(function(w,k){t+='<th>Sem. '+(k+1)+'<br>'+ENG.dd(w[0],cfg.mes)+'–'+ENG.dd(w[w.length-1],cfg.mes)+'<br>horas · folgas</th>';});
-  t+='<th>Folgas no mês</th><th>Domingos de folga</th><th>Horas no mês</th></tr></thead><tbody>';
-  v.per.forEach(function(p){t+='<tr><td>'+esc(p.nome)+'</td>';p.weeks.forEach(function(w){t+='<td>'+(w.fe?'<i>Fe</i> ':'')+ENG.fmtH(w.hours)+' · '+w.folgas+'F</td>';});t+='<td>'+p.folgasMes+'</td><td>'+p.domFolga+' de '+p.domTot+'</td><td>'+ENG.fmtH(p.horasMes)+'</td></tr>';});
+  var t='<thead><tr><th>Empregado</th>';v.weeks.forEach(function(w,k){var rg=v.reg[k];t+='<th>Sem. '+(k+1)+'<br>'+ENG.dd(w[0],cfg.mes)+'–'+ENG.dd(w[w.length-1],cfg.mes)+'<br>'+rg.fase+'h · '+rg.rep+' rep.<br>horas · folgas</th>';});
+  t+='<th>Folgas no mês</th><th>Domingos de folga</th><th>Horas no mês (limite)</th></tr></thead><tbody>';
+  v.per.forEach(function(p){t+='<tr><td>'+esc(p.nome)+'</td>';p.weeks.forEach(function(w){t+='<td>'+(w.fe?'<i>Fe</i> ':'')+ENG.fmtH(w.hours)+' · '+w.folgas+'F</td>';});t+='<td>'+p.folgasMes+'</td><td>'+p.domFolga+' de '+p.domTot+'</td><td>'+ENG.fmtH(p.horasMes)+' ('+ENG.fmtH(p.limMes)+')</td></tr>';});
   t+='</tbody>';$('#tot').innerHTML=t;
   var a='';
   v.alerts.slice().sort(function(x,y){return (x.sev==='r'?0:1)-(y.sev==='r'?0:1);}).forEach(function(al){
@@ -387,6 +464,9 @@ function render(){
   if(!v.alerts.length)a='<div class="alert g"><b>Sem alertas.</b> Folgas semanais, domingos, carga horária e cobertura estão dentro dos parâmetros informados.<div class="rg">Fundamento: '+esc('EC 141/2026; Portaria MTE 2.041/2026, arts. 4º e 5º; CLT, art. 386; Lei 10.101/2000')+'</div></div>';
   a+='<p class="hint">Semanas de segunda a domingo. Semanas incompletas nas pontas do mês seguem proporcionalidade. Semanas com férias/afastamento não são avaliadas quanto às folgas.</p>';
   $('#alerts').innerHTML=a;
+  var dp=$('#depPanel');
+  if(v.deps.length){dp.style.display='block';$('#deps').innerHTML=v.deps.map(function(x){return '<div class="dep"><label><input type="checkbox" data-k="'+x.key+'"'+(L.confirm[x.key]?' checked':'')+'><span><b>'+esc(x.titulo)+'</b> <span class="tag'+(x.tag.indexOf('🟣')>=0?' d':'')+'">'+esc(x.tag)+'</span></span></label><p>'+esc(x.texto)+'</p></div>';}).join('');}
+  else dp.style.display='none';
 }
 function exportXls(){
   if(!last)return;var L=last,cfg=L.cfg,v=ENG.validate(cfg,L.emps,L.cov,L.g),info=v.info,N=v.N;
@@ -395,11 +475,12 @@ function exportXls(){
   var tot=[['Empregado'].concat(v.weeks.map(function(w,k){return 'Sem. '+(k+1)+' (horas · folgas)';})).concat(['Folgas no mês','Domingos de folga','Horas no mês'])];
   v.per.forEach(function(p){tot.push([p.nome].concat(p.weeks.map(function(w){return ENG.fmtH(w.hours)+' · '+w.folgas+'F';})).concat([p.folgasMes,p.domFolga+' de '+p.domTot,ENG.fmtH(p.horasMes)]));});
   var al=[['Gravidade','Alerta','Detalhe','Fundamento']];v.alerts.forEach(function(a){al.push([a.sev==='r'?'Risco alto':'Atenção',a.titulo,a.itens.join(' | '),a.regra]);});
+  var dp=[['Escolha condicionada','Marcação','Orientação','Conferido']];v.deps.forEach(function(x){dp.push([x.titulo,x.tag,x.texto,L.confirm[x.key]?'Sim':'Não']);});
   var nome='escala-5x2-'+cfg.ano+'-'+(cfg.mes<10?'0':'')+cfg.mes;
-  var aviso=[['Ferramenta de apoio. Não substitui análise jurídica. Base normativa: 03/12/2026. ADIs 8.041 e 8.042 em julgamento no STF.']];
+  var aviso=[['Ferramenta de apoio. Não substitui análise jurídica. Modo de testes; regulamentos vigentes até 03/12/2026. ADIs 8.041, 8.042, 8.051 e 8.052 em julgamento no STF.']];
   function fallback(){
     function tb(a){return '<table border="1">'+a.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table>';}
-    var html='<html><head><meta charset="utf-8"></head><body><h3>'+esc(cfg.empresa||'')+' — '+MESES[cfg.mes-1]+'/'+cfg.ano+'</h3>'+tb(rows)+'<br>'+tb(tot)+'<br>'+tb(al)+'<p>'+esc(aviso[0][0])+'</p></body></html>';
+    var html='<html><head><meta charset="utf-8"></head><body><h3>'+esc(cfg.empresa||'')+' — '+MESES[cfg.mes-1]+'/'+cfg.ano+'</h3>'+tb(rows)+'<br>'+tb(tot)+'<br>'+tb(al)+'<br>'+tb(dp)+'<p>'+esc(aviso[0][0])+'</p></body></html>';
     var b=new Blob(['﻿'+html],{type:'application/vnd.ms-excel'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome+'.xls';document.body.appendChild(a);a.click();a.remove();
   }
   function build(){
@@ -407,6 +488,7 @@ function exportXls(){
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([[(cfg.empresa||'')+' — '+MESES[cfg.mes-1]+'/'+cfg.ano]].concat([[]]).concat(rows).concat([[]]).concat(aviso)),'Escala');
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(tot),'Totais');
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(al),'Alertas');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(dp),'Condicionadas a ACT-CCT');
     XLSX.writeFile(wb,nome+'.xlsx');
   }
   if(window.XLSX){build();return;}
@@ -414,5 +496,4 @@ function exportXls(){
 }
 init();
 })();
-
 </script></body></html>
