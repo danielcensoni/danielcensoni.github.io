@@ -67,11 +67,11 @@
  .grade td.nm{min-width:90px}.pill,.alert,.grade thead th,.grade td.c{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style></head><body>
-<header class="top solid" data-solid="1"><div class="wrap nav"><a class="brand" href="index.html">Daniel Censoni<small>Advogado &amp; Consultor Jurídico</small><small class="sub">Cortez &amp; Medeiros Advogados</small></a></div></header>
+<header class="top" data-solid="1"><div class="wrap nav"><a class="brand" href="index.html">Daniel Censoni<small>Advogado &amp; Consultor Jurídico</small><small class="sub">Cortez &amp; Medeiros Advogados</small></a></div></header>
 <div class="page-hero"><div class="wrap"><span class="eyebrow">Ferramenta de apoio &middot; modo de testes</span><h1>Simulador de Escalas 5x2 (EC 141/2026)</h1></div></div>
 <main class="sim"><div class="wrap">
 <div class="modo"><b>Modo de testes</b><br>Esta calculadora e criadora de escalas está em fase de testes e considera os regulamentos vigentes até <b>03/12/2026</b>: EC 141/2026, Portaria MTE 2.041/2026 e a cautelar do STF nas ADIs 8.041 e 8.042. Portarias setoriais anunciadas ainda não publicadas não foram consideradas.</div>
-<div class="warn"><b>Ferramenta de apoio. Não substitui análise jurídica.</b> Normas sujeitas a alteração (ADIs 8.041, 8.042, 8.051 e 8.052 em julgamento no STF).<br>Os dados informados são processados apenas no seu navegador e não são enviados nem guardados em servidor.<br>Marcações: <span class="tag">⚪ Depende de ACT/CCT</span> <span class="tag d">🟣 Em disputa (STF)</span> — as opções com essas marcações só podem ser usadas se a convenção ou o acordo coletivo da categoria tiver cláusula expressa. Confira o instrumento antes de adotar a escala.</div>
+<div class="warn"><b>Ferramenta de apoio. Não substitui análise jurídica.</b> Normas sujeitas a alteração (ADIs 8.041, 8.042, 8.051 e 8.052 em julgamento no STF).<br><b>Recomendação:</b> monte a escala sempre à luz das exigências legais e da convenção ou acordo coletivo da categoria, e converse com a contabilidade e com o departamento de recursos humanos da empresa antes de adotá-la.<br>Os dados informados são processados apenas no seu navegador e não são enviados nem guardados em servidor.<br>Marcações: <span class="tag">⚪ Depende de ACT/CCT</span> <span class="tag d">🟣 Em disputa (STF)</span> — as opções com essas marcações só podem ser usadas se a convenção ou o acordo coletivo da categoria tiver cláusula expressa. Confira o instrumento antes de adotar a escala.</div>
 <div id="entradas">
 <div class="panel"><h3>1. Empresa e período</h3><div class="fgrid">
 <div><label for="empresa">Nome da empresa</label><input type="text" id="empresa" placeholder="Razão social ou nome fantasia"></div>
@@ -117,7 +117,7 @@
 <div class="row-actions" style="margin:0 0 30px"><button type="button" class="btn fill" id="gen">Gerar escala</button><button type="button" class="btn ghost" id="regen">Gerar outra variação</button></div>
 </div>
 <div id="saida" style="display:none">
-<div class="printonly"><b id="pTitle"></b></div>
+<div class="printonly"><b id="pTitle"></b><br><small>Antes de adotar, confira as exigências legais e o ACT/CCT aplicável e converse com a contabilidade e o RH da empresa.</small></div>
 <div class="panel"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><h3 style="border:0;margin:0;padding:0" id="sTitle">Escala</h3><span class="pill" id="sPill"></span></div>
 <p class="hint noprint">Clique em uma célula para alternar T (trabalho), F (folga) e Fe (férias/afastamento). A conformidade é recalculada a cada alteração.</p>
 <div class="tscroll"><table class="grade" id="grade"></table></div>
@@ -125,6 +125,7 @@
 <div class="panel"><h3>Totais por empregado</h3><div class="tscroll"><table class="tot" id="tot"></table></div></div>
 <div class="panel"><h3>Painel de conformidade</h3><div id="alerts"></div></div>
 <div class="panel" id="depPanel" style="display:none"><h3>Escolhas condicionadas a ACT/CCT, autorização ou decisão do STF</h3><p class="hint" style="margin-top:0">Marque cada item depois de conferir o documento correspondente. A lista é impressa e exportada junto com a escala.</p><div id="deps"></div></div>
+<div class="warn" style="margin-top:0"><b>Antes de adotar esta escala:</b> confira as exigências legais e o instrumento coletivo aplicável e converse com a contabilidade e com o departamento de recursos humanos da empresa. Esta simulação é apenas um apoio e não substitui a análise jurídica do caso concreto.</div>
 <div class="row-actions noprint" style="margin-bottom:30px"><button type="button" class="btn fill" id="bPdf">Exportar PDF / imprimir</button><button type="button" class="btn ghost" id="bXls">Exportar Excel</button><a class="btn ghost" href="index.html#contato">Falar com o escritório</a></div>
 </div>
 <div class="panel noprint" style="margin-top:6px"><h3>O que este simulador não calcula</h3><ul class="nocalc"><li>Escalas 12x36, turnos ininterruptos de revezamento e tempo parcial.</li><li>Regime de hipersuficiente e contratos com a Administração Pública (prazo em torno de 14/04/2027, 🟣 em disputa).</li><li>Intervalos de interjornada (11h) e intrajornada.</li><li>Remuneração, divisor (220, 210 ou 200), adicionais e banco de horas.</li><li>Regras diferenciadas para ME/EPP e portarias setoriais ainda não publicadas.</li></ul></div>
