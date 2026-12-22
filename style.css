@@ -188,3 +188,18 @@ footer p{max-width:620px;line-height:1.6}
 .newsim:hover i{transform:translateX(4px)}
 @keyframes nblink{0%,100%{opacity:1}50%{opacity:.3}}
 @media(prefers-reduced-motion:reduce){.newsim .tg{animation:none}}
+
+.feat{background:var(--ivory);padding:44px 0 8px}
+.feat .lb{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--cu2);margin:0 0 14px}
+.fcard{display:flex;background:var(--esp);color:#f3ece3;text-decoration:none;overflow:hidden;border:1px solid rgba(182,139,91,.35);transition:border-color .2s}
+.fcard:hover{border-color:var(--cu)}
+.fcard .fim{position:relative;flex:0 0 clamp(150px,30%,300px);background:var(--sand)}
+.fcard .fim img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.fcard .rb{position:absolute;top:16px;left:0;background:#e8a24a;color:var(--esp);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px 5px 12px;}
+.fcard .ftx{padding:clamp(18px,3.4vw,38px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.fcard .fmeta{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cu)}
+.fcard h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.35rem,3.2vw,2.1rem);line-height:1.15;margin:0;color:#f8f3ec}
+.fcard p{margin:0;color:#d8cdbf;font-size:.96rem;line-height:1.55}
+.fcard .fgo{align-self:flex-start;margin-top:6px;background:var(--cu);color:var(--esp);font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:11px 20px}
+.fcard:hover .fgo{background:#c79a67}
+@media (max-width:560px){.fcard p{display:none}.fcard .fim{flex-basis:46%;align-self:flex-start;background:var(--esp)}.fcard .fim img{height:auto}}
